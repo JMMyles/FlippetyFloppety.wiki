@@ -1,5 +1,5 @@
-This is a list of all SQL Queries used in FlippetyFloppety Program.  
-They are formatted in **purpose** _typeOfQuery_ `query`  
+This is a list of all SQL Queries used in FlippetyFloppety.  
+The list is in this format: **purpose** _typeOfQuery_ `query`  
 
 ***
 
