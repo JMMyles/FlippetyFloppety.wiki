@@ -1,3 +1,0 @@
-- To create a new researcher: INSERT INTO researcher VALUES (rsid, rname, rpwd);
-- To view consumables (shown by [attrs]), filtered for those with <50 quantity: SELECT [attrs] FROM consumables NATURAL JOIN inventory WHERE amnt < 50;
-- To view consumable (shown by [attrs]), filtered for those with 0 quantity: SELECT [attrs] FROM consumables NATURAL JOIN inventory WHERE amnt = 0;
