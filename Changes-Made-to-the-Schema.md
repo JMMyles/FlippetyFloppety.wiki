@@ -5,3 +5,6 @@
 * NOT NULL constraints were added to all fields as we do not want a situation where a field is null. For example, in the inspection tab, it is not realistic to have a null value for dateInspected, while having an iid inputed. There is no valuable information gained by knowing a certain machine was inspected, at an unknown date. Was it inspected 2 years ago? 3 years? 2 days ago? 
 * Units field of type varchar2(2) was added to lab created to not impose a forced unit we are saving in. For example, we may have liters of filtered water, but only milligrams of a certain antibody.
 * Tuples created in Project Part 2 handin were updated, as many foreign key references were violated. 
+* Inventory iid's changed to auto increment using a sequence. This was done for ease of use when inserting a new inventory item and avoiding duplicates as iid's are primary keys.  
+* All that reference inventory iid were changed to type integer.  
+* Inventory qnty field changed to type float to account for decimals.  
