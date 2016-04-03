@@ -61,3 +61,4 @@ The list is in this format: **purpose** _typeOfQuery_ `query`
 # Inventory
 *  **Selection on name** _[Selection Query]_ `SELECT * FROM inventory WHERE iname LIKE '%" + invItem + "%'`
 *  **Selection on not name** _[Selection Query]_ `SELECT * FROM inventory WHERE iname NOT LIKE '%" + invItem + "%'`
+* **Get more info on Inventory** _[Selection with natural/left join]_ `select rsid, iid, iname, lastchecked, supplier, ordernum from rupdatei natural join inventory natural left join equipment where iid=?`
