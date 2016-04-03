@@ -23,6 +23,7 @@ The list is in this format: **purpose** _typeOfQuery_ `query`
 * **Get Current Inventory Qty** _[Selection Query]_ `SELECT qnty FROM inventory WHERE iid=?`  
 * **Update Inventory based on items used in Experiment** _[Update Query]_ `UPDATE inventory SET " + columnName + "=" + newVal + ", datec=? where iid=" + iid`  
 * **Link Inv Item Used with Experiment** _[Insert Query]_ `INSERT INTO eusesi (booknum, cdate, iid, qtyUsed) VALUES (?,?,?,?)`  
+* **Display all inv items used in Experiment** _[Selection Query]_ `select booknum, qtyUsed, iid, ename, iname, iloc, qnty as qntyRemaining from eusesi natural join experiment natural join inventory where booknum=? and cdate=?`
 
 # Log  
 #### URGENT!  
