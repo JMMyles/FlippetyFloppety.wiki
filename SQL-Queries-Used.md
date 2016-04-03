@@ -63,4 +63,4 @@ The list is in this format: **purpose** _typeOfQuery_ `query`
 
 # Experiment
 *  **Selection on name** _[Selection Query]_ `select * from experiment NATURAL JOIN labbook where booknum like '%" + eItem + "%' or ename like '%" + eItem + "%'`
-*  **Selection on not name** _[Selection Query]_ `SELECT * FROM experiment WHERE ename NOT LIKE '%" + eItem + "%'`
+*  **Selection on not name** _[Selection Query]_ `SELECT * FROM experiment NATURAL JOIN labbook where booknum not like '%' + ename or ename NOT LIKE '%" + eItem + "%'`
