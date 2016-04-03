@@ -46,3 +46,11 @@ The list is in this format: **purpose** _typeOfQuery_ `query`
 
 # User Settings
 *  **Creating a new researcher** _[Insertion Query]_ `INSERT INTO researcher VALUES (rsid, rname, rpwd);`
+
+# Inventory
+*  **Selection on name** _[Selection Query]_ `SELECT * FROM inventory WHERE iname LIKE '%" + invItem + "%'`
+*  **Selection on not name** _[Selection Query]_ `SELECT * FROM inventory WHERE iname NOT LIKE '%" + invItem + "%'
+
+# Experiment
+*  **Selection on name** _[Selection Query]_ `select * from experiment NATURAL JOIN labbook where booknum like '%" + eItem + "%' or ename like '%" + eItem + "%'`
+*  **Selection on not name** _[Selection Query]_ `SELECT * FROM experiment WHERE ename NOT LIKE '%" + eItem + "%'`
