@@ -65,3 +65,5 @@ The list is in this format: **purpose** _typeOfQuery_ `query`
 *  **Selection on = amount** _[Selection Query]_ `SELECT * FROM inventory WHERE qty = invAmount`
 *  **Selection on < amount** _[Selection Query]_ `SELECT * FROM inventory WHERE qty < invAmount`
 *  **Selection on > amount** _[Selection Query]_ `SELECT * FROM inventory WHERE qty > invAmount`
+*  **Selection on AND names** _[Selection Query]_ `SELECT * FROM inventory WHERE iname LIKE '%firstAssociate%' AND iname LIKE '%secondAssociate%'`
+*  **Selection on OR names** _[Selection Query]_ `SELECT * FROM inventory WHERE iname LIKE '%firstAssociate%' OR iname LIKE '%secondAssociate%'`
