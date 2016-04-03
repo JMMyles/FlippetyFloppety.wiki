@@ -13,6 +13,16 @@ The list is in this format: **purpose** _typeOfQuery_ `query`
 # Experiment
 * **Searching for experiment & labbook** _[Selection Query w/ Join and LIKE]_ `select * from experiment NATURAL JOIN labbook where booknum like '%?%' or ename like '%?%'`  
  * Note that the ? in this situation refers to a string the user enters into a text field.  
+* **Insert a new experiment** _[Insert Query]_ `INSERT INTO experiment (booknum, cdate, pagenum, ename) VALUES (?,?,?,?)`  
+* **Insert lab created item into inventory** _[Insert Query]_ `"INSERT INTO inventory VALUES (inc_iid.nextval,?,?,?,?)`  
+* **Insert into lab created** _[Insert Query]_ `INSERT INTO labcreated (iid, amnt, units, booknum, datelc) VALUES (?,?,?,?,?)`  
+* **Get current iid based on sequence** _[Select Sequence]_ `SELECT inc_iid.currval from inventory`  
+* **Get researcher w/ booknum**_[Selection Query]_ `SELECT rsid FROM researcher NATURAL JOIN labbook WHERE booknum=?`  
+* **Update rcreatesi** _[Insert Query]_ `INSERT INTO rcreatesi (rsid, iid) VALUES (?,?)`    
+* **Update rupdatei** _[Insert Query]_ `INSERT INTO rupdatei (rsid, iid, lastchecked) values (?, ?, ?)`  
+* **Get Current Inventory Qty** _[Selection Query]_ `SELECT qnty FROM inventory WHERE iid=?`  
+* **Update Inventory based on items used in Experiment** _[Update Query]_ `UPDATE inventory SET " + columnName + "=" + newVal + ", datec=? where iid=" + iid`  
+* **Link Inv Item Used with Experiment** _[Insert Query]_ `INSERT INTO eusesi (booknum, cdate, iid, qtyUsed) VALUES (?,?,?,?)`  
 
 # Log  
 #### URGENT!  
@@ -49,7 +59,7 @@ The list is in this format: **purpose** _typeOfQuery_ `query`
 
 # Inventory
 *  **Selection on name** _[Selection Query]_ `SELECT * FROM inventory WHERE iname LIKE '%" + invItem + "%'`
-*  **Selection on not name** _[Selection Query]_ `SELECT * FROM inventory WHERE iname NOT LIKE '%" + invItem + "%'
+*  **Selection on not name** _[Selection Query]_ `SELECT * FROM inventory WHERE iname NOT LIKE '%" + invItem + "%'`
 
 # Experiment
 *  **Selection on name** _[Selection Query]_ `select * from experiment NATURAL JOIN labbook where booknum like '%" + eItem + "%' or ename like '%" + eItem + "%'`
