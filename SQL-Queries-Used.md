@@ -11,8 +11,8 @@ The list is in this format: **purpose** _typeOfQuery_ `query`
 # Inventory
 
 # Experiment
-* **Searching for experiment & labbook** _[Selection Query w/ Join and LIKE]_ `select * from experiment NATURAL JOIN labbook where booknum like '%?%' or ename like '%?%'`  
- * Note that the ? in this situation refers to a string the user enters into a text field.  
+*  **Selection on name** _[Selection Query]_ `select * from experiment NATURAL JOIN labbook where booknum like '%" + eItem + "%' or ename like '%" + eItem + "%'`
+*  **Selection on not name** _[Selection Query]_ `SELECT * FROM experiment NATURAL JOIN labbook where booknum not like '%' + ename or ename NOT LIKE '%" + eItem + "%'`  
 * **Insert a new experiment** _[Insert Query]_ `INSERT INTO experiment (booknum, cdate, pagenum, ename) VALUES (?,?,?,?)`  
 * **Insert lab created item into inventory** _[Insert Query]_ `"INSERT INTO inventory VALUES (inc_iid.nextval,?,?,?,?)`  
 * **Insert into lab created** _[Insert Query]_ `INSERT INTO labcreated (iid, amnt, units, booknum, datelc) VALUES (?,?,?,?,?)`  
@@ -61,7 +61,3 @@ The list is in this format: **purpose** _typeOfQuery_ `query`
 # Inventory
 *  **Selection on name** _[Selection Query]_ `SELECT * FROM inventory WHERE iname LIKE '%" + invItem + "%'`
 *  **Selection on not name** _[Selection Query]_ `SELECT * FROM inventory WHERE iname NOT LIKE '%" + invItem + "%'`
-
-# Experiment
-*  **Selection on name** _[Selection Query]_ `select * from experiment NATURAL JOIN labbook where booknum like '%" + eItem + "%' or ename like '%" + eItem + "%'`
-*  **Selection on not name** _[Selection Query]_ `SELECT * FROM experiment NATURAL JOIN labbook where booknum not like '%' + ename or ename NOT LIKE '%" + eItem + "%'`
